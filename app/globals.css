@@ -1,26 +1,84 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: #fff;
+  background: linear-gradient(-45deg, #a18cd1 0%, #fbc2eb 100%, #fda085 100%, #f6d365 0%);
+  background-size: 300% 300%;
+  animation: gradientBG 15s ease infinite;
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* Hardware acceleration */
+  transform: translateZ(0); 
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.2);
+  /* Зменшили blur для неймовірної продуктивності на телефонах */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 16px 0 rgba(31, 38, 135, 0.1);
+  /* Підказка браузеру щодо оптимізації */
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* CSS-анімовані оптимізовані фігури фону замість важкого JS */
+.bg-shape {
+  position: absolute;
+  filter: blur(60px);
+  z-index: -1;
+  opacity: 0.6;
+  border-radius: 50%;
+  animation: floatShape 20s infinite alternate ease-in-out;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.shape-1 {
+  background: rgba(255, 182, 193, 0.4);
+  width: 300px;
+  height: 300px;
+  top: 10%;
+  left: -10%;
+  animation-duration: 25s;
+}
+
+.shape-2 {
+  background: rgba(255, 255, 255, 0.3);
+  width: 400px;
+  height: 400px;
+  bottom: -10%;
+  right: -10%;
+  animation-duration: 22s;
+  animation-direction: alternate-reverse;
+}
+
+.shape-3 {
+  background: rgba(238, 130, 238, 0.3);
+  width: 250px;
+  height: 250px;
+  top: 40%;
+  left: 60%;
+  animation-duration: 30s;
+}
+
+@keyframes floatShape {
+  0% { transform: translate(0, 0) scale(1) translateZ(0); }
+  50% { transform: translate(10%, 10%) scale(1.1) translateZ(0); }
+  100% { transform: translate(-10%, -5%) scale(0.9) translateZ(0); }
 }
